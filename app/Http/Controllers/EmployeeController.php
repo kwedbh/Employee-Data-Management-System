@@ -46,7 +46,7 @@ class EmployeeController extends Controller
             'location' =>  'required|max:100',  
             'telephone' =>  'required|min:10|max:15',  
             'salary' =>  'required',
-            'cover_image' => 'image|nullable|max:1999'
+            'cover_image' => 'nullable|mimes:jpeg,png,gif,webp|max:1999'
         
         ]);
 
@@ -57,7 +57,7 @@ class EmployeeController extends Controller
             // Get just filename
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
             // Get just ext
-            $extension = $request->file('cover_image')->getClientOriginalExtension();
+            $extension = $request->file('cover_image')->guessExtension();
             // Filename to store
             $fileNameToStore= $filename.'_'.time().'.'.$extension;
             // Upload Image
@@ -108,7 +108,7 @@ class EmployeeController extends Controller
             'location' =>  'required|max:100',  
             'telephone' =>  'required|min:10|max:15',  
             'salary' =>  'required',
-            'cover_image' => 'image|nullable|max:1999'
+            'cover_image' => 'nullable|mimes:jpeg,png,gif,webp|max:1999'
         
         ]);
 
@@ -120,7 +120,7 @@ class EmployeeController extends Controller
             // Get just filename
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
             // Get just ext
-            $extension = $request->file('cover_image')->getClientOriginalExtension();
+            $extension = $request->file('cover_image')->guessExtension();
             // Filename to store
             $fileNameToStore= $filename.'_'.time().'.'.$extension;
             // Upload Image
